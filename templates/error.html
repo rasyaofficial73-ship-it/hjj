@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ code }}{% endblock %}{% block content %}<section class="error-page"><span class="error-code">{{ code }}</span><h1>Sepertinya ada kendala.</h1><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('index') }}">Kembali ke beranda <i data-lucide="arrow-right"></i></a></section>{% endblock %}

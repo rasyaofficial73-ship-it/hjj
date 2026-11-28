@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detail Pengaduan{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>{{ report.judul }}</h1>
+
+    <p><strong>Kategori:</strong> {{ report.kategori }}</p>
+
+    <p><strong>Lokasi:</strong> {{ report.lokasi }}</p>
+
+    <p><strong>Pelapor:</strong> {{ report.pelapor.nama }}</p>
+
+    <p><strong>Status:</strong> {{ report.status }}</p>
+
+    <p><strong>Deskripsi:</strong></p>
+
+    <p>{{ report.deskripsi }}</p>
+
+    {% if report.foto %}
+        <img class="foto-laporan"
+        src="{{ url_for('static', filename='uploads/' + report.foto) }}"
+        alt="Foto bukti pengaduan">
+    {% endif %}
+
+    <a href="/dashboard" class="btn">Kembali</a>
+
+</div>
+
+{% endblock %}

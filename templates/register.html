@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}Daftar Akun{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h1>Daftar Akun Masyarakat</h1>
+
+    <form method="POST">
+
+        <label>Nama Lengkap</label>
+        <input type="text" name="nama" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               minlength="8" required>
+
+        <button type="submit" class="btn">
+            Daftar Sekarang
+        </button>
+
+    </form>
+
+    <p>Sudah punya akun? <a href="/login">Login</a></p>
+</div>
+
+{% endblock %}

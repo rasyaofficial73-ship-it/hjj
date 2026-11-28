@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard Masyarakat{% endblock %}
+
+{% block content %}
+
+<h1>Dashboard Masyarakat</h1>
+
+<p>Selamat datang, {{ current_user.nama }}</p>
+
+<a href="/laporan/buat" class="btn">
+    + Buat Pengaduan
+</a>
+
+<h2>Riwayat Pengaduan</h2>
+
+<table>
+    <tr>
+        <th>Judul</th>
+        <th>Kategori</th>
+        <th>Status</th>
+        <th>Detail</th>
+    </tr>
+
+    {% for laporan in reports %}
+    <tr>
+        <td>{{ laporan.judul }}</td>
+        <td>{{ laporan.kategori }}</td>
+        <td>{{ laporan.status }}</td>
+        <td>
+            <a href="/laporan/{{ laporan.id }}">Lihat</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

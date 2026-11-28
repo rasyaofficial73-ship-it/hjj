@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Buat Pengaduan{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h1>Buat Pengaduan Masyarakat</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Judul Pengaduan</label>
+        <input type="text" name="judul" required>
+
+        <label>Kategori</label>
+        <select name="kategori" required>
+            <option value="">Pilih Kategori</option>
+            <option>Infrastruktur</option>
+            <option>Kebersihan</option>
+            <option>Keamanan</option>
+            <option>Fasilitas Umum</option>
+            <option>Lingkungan</option>
+            <option>Lainnya</option>
+        </select>
+
+        <label>Lokasi Kejadian</label>
+        <input type="text" name="lokasi" required>
+
+        <label>Deskripsi</label>
+        <textarea name="deskripsi" required></textarea>
+
+        <label>Foto Bukti</label>
+        <input type="file" name="foto"
+               accept=".jpg,.jpeg,.png,.webp">
+
+        <button type="submit" class="btn">
+            Kirim Pengaduan
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

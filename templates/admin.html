@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+
+<h1>Dashboard Administrator</h1>
+
+<div class="grid">
+    <div class="card">
+        <h2>{{ total }}</h2>
+        <p>Total Laporan</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ menunggu }}</h2>
+        <p>Menunggu</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ diproses }}</h2>
+        <p>Diproses</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ selesai }}</h2>
+        <p>Selesai</p>
+    </div>
+</div>
+
+<h2>Daftar Pengaduan</h2>
+
+<table>
+    <tr>
+        <th>Pelapor</th>
+        <th>Judul</th>
+        <th>Status</th>
+        <th>Kelola</th>
+    </tr>
+
+    {% for laporan in reports %}
+    <tr>
+        <td>{{ laporan.pelapor.nama }}</td>
+        <td>{{ laporan.judul }}</td>
+
+        <td>{{ laporan.status }}</td>
+
+        <td>
+            <a href="/laporan/{{ laporan.id }}">Detail</a>
+
+            <form method="POST"
+            action="/admin/laporan/{{ laporan.id }}/status">
+
+                <select name="status">
+                    <option>Menunggu</option>
+                    <option>Diproses</option>
+                    <option>Selesai</option>
+                    <option>Ditolak</option>
+                </select>
+
+                <button type="submit">Simpan</button>
+            </form>
+
+            <form method="POST"
+            action="/admin/laporan/{{ laporan.id }}/hapus"
+            data-confirm="Yakin ingin menghapus laporan ini?">
+
+                <button type="submit">Hapus</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

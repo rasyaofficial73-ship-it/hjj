@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LaporWarga{% endblock %} | Ruang Aspirasi Publik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark"><i data-lucide="landmark"></i></span><span>Lapor<span>Warga</span><small>RUANG ASPIRASI PUBLIK</small></span></a>
+  <nav class="nav">
+    <a href="{{ url_for('index') }}">Beranda</a>
+    {% if current_user.is_authenticated %}
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Panel Admin</a>{% else %}<a href="{{ url_for('dashboard') }}">Dashboard Saya</a><a href="{{ url_for('new_report') }}">Buat Laporan</a>{% endif %}
+      <a class="nav-user" href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Keluar</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Masuk</a><a class="nav-cta" href="{{ url_for('register') }}">Bergabung <i data-lucide="arrow-up-right"></i></a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer class="footer"><div class="footer-brand">LaporWarga<span>.</span></div><p>Suara masyarakat, langkah nyata untuk lingkungan yang lebih baik.</p><small>© {{ tahun_sekarang }} LaporWarga · Dibangun untuk kepentingan bersama</small></footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>lucide.createIcons();</script>
+</body></html>
